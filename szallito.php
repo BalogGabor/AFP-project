@@ -171,10 +171,5 @@ try {
 
 } catch (PDOException $e) {
     error_log('Szállítói kapacitás mentési hiba: ' . $e->getMessage());
-
-    valasz(
-        'Adatbázishiba: ' . $e->getMessage(),
-        false,
-        500
-    );
+    valasz('Az adatok mentése nem sikerült. Kérjük, próbálja újra később.', false, 500);
 }
