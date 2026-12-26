@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeLoad - Adminisztrációs felület</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Admin Navigáció -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index_bootstrap.html">VeLoad <span class="badge bg-warning text-dark ms-2">ADMIN</span></a>
+            <div class="d-flex gap-2">
+                <a href="index_bootstrap.html" class="btn btn-outline-light btn-sm">Főoldal</a>
+                <a href="bejelentkezes_bootstrap.html" class="btn btn-danger btn-sm">Kijelentkezés</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mb-5">
+        <h2 class="mb-4">Rendszeráttekintés és Kezelés</h2>
+
+        <!-- Statisztikai kártyák -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm bg-primary text-white">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase">Regisztrált felhasználók</h6>
+                        <p class="display-6 fw-bold mb-0" id="stat-users">2 fő</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm bg-success text-white">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase">Aktív fuvarhirdetések</h6>
+                        <p class="display-6 fw-bold mb-0" id="stat-freights">1 db</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm bg-warning text-dark">
+                    <div class="card-body">
+                        <h6 class="card-title text-uppercase">Szabad járműkapacitások</h6>
+                        <p class="display-6 fw-bold mb-0" id="stat-vehicles">1 db</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kezelő fülek (Tabs) -->
+        <ul class="nav nav-tabs mb-3" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab">Felhasználók</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="freights-tab" data-bs-toggle="tab" data-bs-target="#freights" type="button" role="tab">Fuvarhirdetések (Megbízók)</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="vehicles-tab" data-bs-toggle="tab" data-bs-target="#vehicles" type="button" role="tab">Járművek (Szállítók)</button>
+            </li>
+        </ul>
+
+        <!-- Fülek tartalma -->
+        <div class="tab-content bg-white p-4 rounded shadow-sm" id="adminTabsContent">
+            
+            <!-- 1. Felhasználók táblázat -->
+            <div class="tab-pane fade show active" id="users" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Név</th>
+                                <th>E-mail</th>
+                                <th>Telefonszám</th>
+                                <th>Szerepkör</th>
+                                <th>Műveletek</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#101</td>
+                                <td>Kovács János</td>
+                                <td>kovacs.janos@pelda.hu</td>
+                                <td>+36301234567</td>
+                                <td><span class="badge bg-info text-dark">Szállító</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger btn-delete-record">Törlés</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#102</td>
+                                <td>Nagy Eszter</td>
+                                <td>nagy.eszter@ceg.hu</td>
+                                <td>+36209876543</td>
+                                <td><span class="badge bg-secondary">Megbízó</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger btn-delete-record">Törlés</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. Fuvarhirdetések táblázat -->
+            <div class="tab-pane fade" id="freights" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Áru jellege</th>
+                                <th>Súly</th>
+                                <th>Útvonal</th>
+                                <th>Időszak</th>
+                                <th>Irányár</th>
+                                <th>Műveletek</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Normál raklapos áru</td>
+                                <td>1200 kg</td>
+                                <td>Miskolc → Budapest</td>
+                                <td>2026.12.28 - 2026.12.29</td>
+                                <td>85 000 Ft</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger btn-delete-record">Hirdetés törlése</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. Járművek táblázat -->
+            <div class="tab-pane fade" id="vehicles" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Rendszám</th>
+                                <th>Típus / Felépítmény</th>
+                                <th>Max. teherbírás</th>
+                                <th>Útvonal</th>
+                                <th>Szabad időszak</th>
+                                <th>Műveletek</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold">ABC-123</td>
+                                <td>Furgon (Dobozos / Zárt)</td>
+                                <td>1500 kg</td>
+                                <td>Debrecen → Győr</td>
+                                <td>2026.12.27 - 2026.12.30</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-danger btn-delete-record">Törlés</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <div class="container">
+            <p class="mb-1">VeLoad Adminisztrációs Rendszer</p>
+            <a href="mailto:info@veload.hu" class="text-warning text-decoration-none">info@veload.hu</a>
+        </div>
+    </footer>
+
+    <script src="https://cloudflare.com"></script>
+    <script src="admin_bootstrap.js"></script>
+</body>
+</html>
