@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
     phone VARCHAR(30) NOT NULL,
-    role ENUM('szallito', 'megbizo') NOT NULL,
+    role ENUM('szallito', 'megbizo', 'admin') NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -59,3 +59,13 @@ CREATE TABLE IF NOT EXISTS vehicle_capacity (
 
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
+
+INSERT INTO users (email, first_name, last_name, phone, role) 
+VALUES ('admin@veload.hu', 'Admin', 'Rendszergazda', '+36301234567', 'admin');
+
+INSERT INTO users (email, first_name, last_name, phone, role) 
+VALUES ('koja@veload.hu', 'Janos', 'Kovacs', '+36301334567', 'megbizo');
+
+INSERT INTO users (email, first_name, last_name, phone, role) 
+VALUES ('szage@veload.hu', 'Geza', 'Szabo', '+36301444567', 'szallito');
+
